@@ -1,22 +1,61 @@
+
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #080b1a;
+  --foreground: #ffffff;
+  --card: #11172b;
+  --card-foreground: #ffffff;
+  --popover: #11172b;
+  --popover-foreground: #ffffff;
+  --primary: #6c3bff;
+  --primary-foreground: #ffffff;
+  --secondary: #4338ca;
+  --secondary-foreground: #ffffff;
+  --muted: #1b2340;
+  --muted-foreground: #a7aec2;
+  --accent: #a78bfa;
+  --accent-foreground: #080b1a;
+  --destructive: #ef4444;
+  --border: #252d49;
+  --input: #252d49;
+  --ring: #6c3bff;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
