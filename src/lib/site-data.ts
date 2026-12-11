@@ -1,6 +1,7 @@
-/* Shared site data: navigation + journey chapters.
-   Edit chapter text here; each chapter gets its own page at /journey/[slug]. */
+/* Shared site data: navigation, profile, journey chapters, pages content.
+   Edit text here; the pages read everything from this file. */
 
+// Landing-page sections (anchors on "/")
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
@@ -10,6 +11,92 @@ export const navigation = [
   { label: "Contact", href: "/#contact" },
 ];
 
+// Put the CV PDF in /public/cv.pdf
+export const cvHref = "/cv.pdf";
+
+/* ------------------------------------------------------------------ */
+/*  PROFILE / ABOUT                                                    */
+/* ------------------------------------------------------------------ */
+
+export const profile = {
+  name: "Suchith Gunarathna",
+  title: "Innovative AI Specialist | Visionary Entrepreneur | Data Science & Machine Learning Expert",
+  // Put your photo in /public/profile.jpg (empty = initials placeholder)
+  photo: "",
+  bio: [
+    "As a Solution Architect, AI Innovator, and Entrepreneur, I have dedicated my career to bridging the gap between cutting-edge technology and real-world applications.",
+    "With a proven track record in developing advanced AI systems and impactful distributed solutions, my expertise spans healthcare, agriculture, and creative AI applications.",
+  ],
+};
+
+export const keyAchievements = [
+  "Designed a Distributed Healthcare System to integrate hospitals, pharmacies, and labs, enabling seamless telemedicine and evidence-based patient care.",
+  "Created a Mental Health Chatbot leveraging NLP and cloud computing for instant mental health support.",
+  "Developed an AI-driven Virtual Buddha Project, a robotic preacher spreading Buddhist wisdom globally.",
+  "Engineered AI-based Agricultural Solutions to enhance crop health through disease diagnosis and precision agriculture.",
+  "Pioneered an AI Music Generation System, integrating voice cloning, melody generation, and copyright management.",
+];
+
+export const technicalExpertise = [
+  { title: "AI / ML", items: ["Machine Learning", "NLP", "Deep Learning", "Computer Vision"] },
+  { title: "Healthcare Technology", items: ["EHR", "API Integration", "Data Privacy & Security"] },
+  { title: "Software Development", items: ["REST", "GraphQL", "gRPC", "Java", "Ballerina"] },
+  { title: "Cloud & DevOps", items: ["Kubernetes", "Docker", "GitHub"] },
+];
+
+export const experience = [
+  { role: "Founder", org: "Pahanmi (PVT) Ltd", text: "Leading innovative AI projects and AI-driven education initiatives." },
+  { role: "Solution Engineer", org: "WSO2 Inc", text: "Architected integration solutions and drove customer success with WSO2 products." },
+  { role: "Lecturer", org: "NIBM", text: "Delivered courses in Data Science, ERP, and programming." },
+];
+
+export const education = [
+  { degree: "MSc in Data Science & AI", org: "University of Peradeniya", text: "Specialized in machine learning-driven crop disease diagnosis." },
+  { degree: "BSc in Management Information Systems", org: "NSBM", text: "First-Class Honours; top of the batch with a groundbreaking healthcare project." },
+];
+
+export const awards = [
+  "Global SAP HANA Innovation Award (3rd Place)",
+  "Presidential Gold Medalist for academic and research excellence",
+  "All-Island Cricket Champion (2001)",
+];
+
+export const vision =
+  "Founder of Pahanmi eUniversity, dedicated to democratizing AI education, and Astakon Labs, driving AI product innovation across industries. Passionate about fostering technological transformation in Sri Lanka and globally.";
+
+/* ------------------------------------------------------------------ */
+/*  GALLERY / ARTICLES / CONTACT                                       */
+/* ------------------------------------------------------------------ */
+
+// 10 gallery items. Put images in /public/gallery/ and set src: "/gallery/1.jpg".
+// Empty src shows a styled placeholder.
+export const gallery = Array.from({ length: 10 }, (_, i) => ({
+  title: `Moment ${String(i + 1).padStart(2, "0")}`,
+  caption: "Add a caption for this photo",
+  src: "",
+}));
+
+export const articles = [
+  { tag: "Education", title: "Article title goes here", excerpt: "A short summary that makes the reader want to continue.", time: "5 min read", href: "#" },
+  { tag: "Innovation", title: "Article title goes here", excerpt: "A short summary that makes the reader want to continue.", time: "7 min read", href: "#" },
+  { tag: "Life", title: "Article title goes here", excerpt: "A short summary that makes the reader want to continue.", time: "4 min read", href: "#" },
+];
+
+export const contactLinks = [
+  { label: "Email", value: "hello@example.com", href: "mailto:hello@example.com" },
+  { label: "LinkedIn", value: "linkedin.com/in/yourname", href: "#" },
+  { label: "GitHub", value: "github.com/yourname", href: "#" },
+];
+
+/* ------------------------------------------------------------------ */
+/*  JOURNEY CHAPTERS                                                   */
+/* ------------------------------------------------------------------ */
+
+export type JourneyGroupTitle =
+  | "Education & Career"
+  | "Creative & Public Life"
+  | "Personal Life";
+
 export type JourneyChapter = {
   slug: string;
   label: string;
@@ -17,13 +104,11 @@ export type JourneyChapter = {
   description: string;
 };
 
-export const journeyGroupTitles = [
+export const journeyGroupTitles: JourneyGroupTitle[] = [
   "Education & Career",
   "Creative & Public Life",
   "Personal Life",
-] as const;
-
-export type JourneyGroupTitle = (typeof journeyGroupTitles)[number];
+];
 
 export const journeyChapters: JourneyChapter[] = [
   { slug: "student-life", label: "Student Life", group: "Education & Career", description: "The early years: curiosity, school days, and the first lessons that shaped me." },

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { journeyGroups, navigation } from "../../lib/site-data";
+import { Download } from "lucide-react";
+import { cvHref, journeyGroups, navigation } from "../../lib/site-data";
 
 export function SiteHeader() {
   const [journeyOpen, setJourneyOpen] = useState(false);
@@ -134,12 +135,22 @@ export function SiteHeader() {
         </nav>
 
         {/* Desktop CTA */}
-        <Link
-          href="/#contact"
-          className="btn-shine hidden rounded-full bg-site-primary px-5 py-2.5 text-sm font-semibold transition hover:bg-site-primary-hover md:block"
-        >
-          Let&apos;s Connect
-        </Link>
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={cvHref}
+            download
+            className="flex items-center gap-2 rounded-full border border-site-border px-4 py-2.5 text-sm font-semibold transition hover:border-site-accent hover:text-site-accent"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Download CV
+          </a>
+          <Link
+            href="/#contact"
+            className="btn-shine hidden rounded-full bg-site-primary px-5 py-2.5 text-sm font-semibold transition hover:bg-site-primary-hover xl:block"
+          >
+            Let&apos;s Connect
+          </Link>
+        </div>
 
         {/* Mobile menu button */}
         <button
@@ -193,13 +204,23 @@ export function SiteHeader() {
             ))}
           </div>
 
-          <Link
-            href="/#contact"
-            onClick={closeAll}
-            className="mt-2 block rounded-full bg-site-primary px-5 py-3 text-center text-sm font-semibold"
-          >
-            Let&apos;s Connect
-          </Link>
+          <div className="mt-2 grid gap-3">
+            <a
+              href={cvHref}
+              download
+              className="flex items-center justify-center gap-2 rounded-full border border-site-border px-5 py-3 text-sm font-semibold"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download CV
+            </a>
+            <Link
+              href="/#contact"
+              onClick={closeAll}
+              className="block rounded-full bg-site-primary px-5 py-3 text-center text-sm font-semibold"
+            >
+              Let&apos;s Connect
+            </Link>
+          </div>
         </div>
       )}
     </header>
