@@ -48,7 +48,7 @@ export default async function JourneyChapterPage({
   const next = journeyChapters[(index + 1) % total];
 
   return (
-    <main className="flex min-h-screen flex-col bg-site-bg text-white">
+    <main className="flex min-h-screen flex-col bg-transparent text-white">
       <SiteHeader />
 
       {/* Chapter hero */}

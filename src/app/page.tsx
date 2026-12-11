@@ -77,12 +77,14 @@ function HeroFanCard({
   tone,
   offset,
   featured,
+  onSelect,
 }: {
   title: string;
   src: string;
   tone: string;
   offset: number; // -2..2 (0 = centre)
   featured: boolean;
+  onSelect: () => void;
 }) {
   const distance = Math.abs(offset);
   const style = {
@@ -91,7 +93,11 @@ function HeroFanCard({
   };
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={featured}
+      aria-label={`Show ${title}`}
       style={style}
       className={`group relative aspect-[3/4] w-[7.5rem] shrink-0 overflow-hidden rounded-[1.75rem] border border-white/15 bg-site-surface shadow-2xl shadow-black/60 transition duration-700 sm:w-40 md:w-52 lg:w-60 ${
         featured ? "ring-1 ring-site-accent/40" : ""
@@ -123,12 +129,25 @@ function HeroFanCard({
           {title}
         </p>
       </div>
-    </div>
+    </button>
   );
 }
 
 function Hero() {
-  const centre = Math.floor(heroCards.length / 2);
+  const total = heroCards.length;
+  const centre = Math.floor(total / 2);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // Advance every 10s. `active` is a dependency, so a manual pick restarts the 10s timer.
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % total), 10000);
+    return () => clearInterval(id);
+  }, [paused, total, active]);
+
+  // Position of card i relative to the active card, wrapped into -centre..centre
+  const wrap = (i: number) => (((i - active + centre) % total) + total) % total - centre;
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -180,14 +199,18 @@ function Hero() {
         </Reveal>
 
         {/* Fanned image collection */}
-        <div className="mt-20 flex items-center justify-center md:mt-24">
+        <div
+          className="mt-20 flex items-center justify-center md:mt-24"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           {heroCards.map((card, i) => {
-            const offset = i - centre;
+            const offset = wrap(i);
             const hideOnMobile = Math.abs(offset) === 2 ? "hidden sm:block" : "";
             return (
               <Reveal
                 key={card.title}
-                delay={150 + Math.abs(offset) * 120}
+                delay={150 + Math.abs(i - centre) * 120}
                 className={`${i === 0 ? "" : "-ml-6 md:-ml-10"} ${hideOnMobile}`}
               >
                 <HeroFanCard
@@ -196,6 +219,7 @@ function Hero() {
                   tone={card.tone}
                   offset={offset}
                   featured={offset === 0}
+                  onSelect={() => setActive(i)}
                 />
               </Reveal>
             );
@@ -302,7 +326,7 @@ function Journey() {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-site-bg text-white">
+    <main className="flex min-h-screen flex-col bg-transparent text-white">
       <SiteHeader />
       <Hero />
       <Marquee />
