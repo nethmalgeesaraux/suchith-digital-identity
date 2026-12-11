@@ -310,7 +310,7 @@ export function ContactSection() {
         ))}
       </div>
 
-      <Reveal delay={200}>
+      {/* <Reveal delay={200}>
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-site-border bg-gradient-to-br from-site-surface to-site-bg p-8 md:flex-row md:items-center md:p-10">
           <div>
             <p className="text-lg font-semibold">Want the full picture?</p>
@@ -325,7 +325,7 @@ export function ContactSection() {
             Download CV
           </a>
         </div>
-      </Reveal>
+      </Reveal> */}
     </section>
   );
 }

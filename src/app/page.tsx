@@ -306,12 +306,13 @@ export default function Home() {
       <SiteHeader />
       <Hero />
       <Marquee />
-      <CvBanner />
+      
       <AboutSection />
       <Journey />
       <GallerySection />
       <AchievementsSection />
       <ArticlesSection />
+      <CvBanner />
       <ContactSection />
       <SiteFooter />
     </main>

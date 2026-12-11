@@ -90,8 +90,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Site backdrop: deep navy base with soft purple and blue glows, fixed behind the content */
 body {
-  background: var(--site-bg);
+  background-color: var(--site-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(108, 59, 255, 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 60%, rgba(167, 139, 250, 0.1), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--site-text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
