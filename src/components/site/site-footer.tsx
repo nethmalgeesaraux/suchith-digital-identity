@@ -8,7 +8,7 @@ export function SiteFooter() {
         <p>© {new Date().getFullYear()} Suchith Gunarathna. All rights reserved.</p>
         <div className="flex flex-wrap justify-center gap-6">
           {navigation.map((item) => (
-            <Link key={item.label} href={item.href} className="transition hover:text-white">
+            <Link key={item.label} href={item.href} className="transition hover:text-site-text">
               {item.label}
             </Link>
           ))}

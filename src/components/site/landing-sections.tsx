@@ -34,9 +34,9 @@ export function AboutSection() {
       <div className="grid items-start gap-14 md:grid-cols-[1fr_1.4fr]">
         <Reveal>
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-6 rounded-full bg-site-primary/20 blur-3xl" />
+            <div className="absolute -inset-6 rounded-full bg-site-accent/15 blur-3xl" />
             <div className="relative overflow-hidden rounded-3xl border border-site-border bg-site-surface p-4 shadow-2xl shadow-site-primary/10">
-              <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-site-border bg-gradient-to-br from-[#25204B] via-[#171B38] to-[#080B1A]">
+              <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-site-border bg-gradient-to-br from-[#2a2a2a] via-[#1a1a1a] to-[#0a0a0a]">
                 {profile.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
@@ -128,7 +128,7 @@ export function AboutSection() {
       {/* Vision & leadership */}
       <Reveal>
         <div className="relative mt-24 overflow-hidden rounded-3xl border border-site-border bg-gradient-to-br from-site-surface via-site-surface-2 to-site-bg p-10 md:p-14">
-          <div aria-hidden="true" className="blob -right-20 -top-20 h-72 w-72 bg-site-primary/30" />
+          <div aria-hidden="true" className="blob -right-20 -top-20 h-72 w-72 bg-site-accent/15" />
           <div className="relative max-w-3xl">
             <Target className="h-8 w-8 text-site-accent" aria-hidden="true" />
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-site-accent">Vision &amp; leadership</p>
@@ -145,10 +145,10 @@ export function AboutSection() {
 /* ------------------------------------------------------------------ */
 
 const gradients = [
-  "from-[#6C3BFF] to-[#11172B]",
-  "from-[#A78BFA]/70 to-[#171D36]",
-  "from-[#25204B] to-[#080B1A]",
-  "from-[#4338CA] to-[#11172B]",
+  "from-[#111111] to-[#3a3a3a]",
+  "from-[#4a4a4a] to-[#161616]",
+  "from-[#2a2a2a] to-[#0a0a0a]",
+  "from-[#6b6b6b] to-[#1f1f1f]",
 ];
 
 export function GallerySection() {
@@ -182,7 +182,7 @@ export function GallerySection() {
                   </div>
                 )}
 
-                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/90 via-black/50 to-transparent p-5 transition duration-500 group-hover:translate-y-0">
+                <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/90 via-black/50 to-transparent p-5 text-white transition duration-500 group-hover:translate-y-0">
                   <p className="font-semibold">{item.title}</p>
                   <p className="text-sm text-white/70">{item.caption}</p>
                 </figcaption>

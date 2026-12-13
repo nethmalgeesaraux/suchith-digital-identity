@@ -21,11 +21,11 @@ import { gallery, journeyChapters, journeyHref, keyAchievements } from "../lib/s
 /* ------------------------------------------------------------------ */
 
 const heroCards = [
-  { title: "Student Life", src: "", tone: "from-[#4338CA] to-[#11172B]" },
-  { title: "As an Engineer", src: "", tone: "from-[#0F766E] to-[#11172B]" },
-  { title: "University Life", src: "", tone: "from-[#6C3BFF] to-[#171D36]" },
-  { title: "As an AI Artist", src: "", tone: "from-[#A78BFA]/80 to-[#171D36]" },
-  { title: "Family Life", src: "", tone: "from-[#9D174D] to-[#11172B]" },
+  { title: "Student Life", src: "", tone: "from-[#111111] to-[#3a3a3a]" },
+  { title: "As an Engineer", src: "", tone: "from-[#2b2b2b] to-[#0a0a0a]" },
+  { title: "University Life", src: "", tone: "from-[#4a4a4a] to-[#161616]" },
+  { title: "As an AI Artist", src: "", tone: "from-[#6b6b6b] to-[#1f1f1f]" },
+  { title: "Family Life", src: "", tone: "from-[#333333] to-[#000000]" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -99,7 +99,7 @@ function HeroFanCard({
       aria-pressed={featured}
       aria-label={`Show ${title}`}
       style={style}
-      className={`group relative aspect-[3/4] w-[7.5rem] shrink-0 overflow-hidden rounded-[1.75rem] border border-white/15 bg-site-surface shadow-2xl shadow-black/60 transition duration-700 sm:w-40 md:w-52 lg:w-60 ${
+      className={`group relative aspect-[3/4] w-[7.5rem] shrink-0 text-white overflow-hidden rounded-[1.75rem] border border-white/15 bg-site-surface shadow-2xl shadow-black/60 transition duration-700 sm:w-40 md:w-52 lg:w-60 ${
         featured ? "ring-1 ring-site-accent/40" : ""
       }`}
     >
@@ -152,10 +152,10 @@ function Hero() {
   return (
     <section className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="blob -left-24 -top-32 -z-10 h-[28rem] w-[28rem] bg-site-primary/30" />
+      <div aria-hidden="true" className="blob -left-24 -top-32 -z-10 h-[28rem] w-[28rem] bg-site-accent/15" />
       <div
         aria-hidden="true"
-        className="blob -right-32 top-40 -z-10 h-[24rem] w-[24rem] bg-site-accent/20"
+        className="blob -right-32 top-40 -z-10 h-[24rem] w-[24rem] bg-site-accent/12"
         style={{ animationDelay: "-6s" }}
       />
 
@@ -185,13 +185,13 @@ function Hero() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="#journey"
-              className="btn-shine rounded-full bg-site-primary px-7 py-3.5 font-semibold shadow-lg shadow-site-primary/30 transition hover:-translate-y-0.5 hover:bg-site-primary-hover"
+              className="btn-shine rounded-full bg-site-primary px-7 text-white py-3.5 font-semibold shadow-lg shadow-site-primary/30 transition hover:-translate-y-0.5 hover:bg-site-primary-hover"
             >
               Explore My Journey →
             </Link>
             <Link
               href="#about"
-              className="rounded-full border border-white/20 px-7 py-3.5 font-semibold transition hover:-translate-y-0.5 hover:border-site-accent hover:text-site-accent"
+              className="rounded-full border border-site-text/20 px-7 py-3.5 font-semibold transition hover:-translate-y-0.5 hover:border-site-accent hover:text-site-accent"
             >
               About Me
             </Link>
@@ -293,12 +293,12 @@ function Journey() {
           <Reveal key={item.slug} delay={(i % 3) * 100} className="h-full">
             <Link
               href={journeyHref(item.slug)}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-primary/60 hover:shadow-[0_24px_60px_-20px_rgba(108,59,255,0.5)]"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-primary/60 hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]"
             >
               <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-site-primary to-site-accent transition-transform duration-500 group-hover:scale-x-100" />
 
               <div className="flex items-center justify-between">
-                <span className="text-4xl font-bold text-white/10 transition group-hover:text-site-primary/40">
+                <span className="text-4xl font-bold text-site-text/10 transition group-hover:text-site-primary/40">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="rounded-full border border-site-border px-3 py-1 text-[11px] uppercase tracking-wider text-site-accent-soft">
@@ -326,7 +326,7 @@ function Journey() {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-transparent text-white">
+    <main className="flex min-h-screen flex-col bg-transparent text-site-text">
       <SiteHeader />
       <Hero />
       <Marquee />

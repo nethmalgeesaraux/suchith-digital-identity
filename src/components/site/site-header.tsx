@@ -64,7 +64,7 @@ export function SiteHeader() {
             <Link
               key={item.label}
               href={item.href}
-              className="group relative text-sm text-site-muted transition hover:text-white"
+              className="group relative text-sm text-site-muted transition hover:text-site-text"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-site-accent transition-all duration-300 group-hover:w-full" />
@@ -79,7 +79,7 @@ export function SiteHeader() {
               aria-expanded={journeyOpen}
               aria-controls="journey-menu"
               aria-haspopup="true"
-              className="group relative flex items-center gap-2 text-sm text-site-muted transition hover:text-white"
+              className="group relative flex items-center gap-2 text-sm text-site-muted transition hover:text-site-text"
             >
               My Journey
               <svg
@@ -120,7 +120,7 @@ export function SiteHeader() {
                           key={item.slug}
                           href={item.href}
                           onClick={closeAll}
-                          className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-site-muted transition hover:bg-site-primary/10 hover:text-white"
+                          className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-site-muted transition hover:bg-site-primary/10 hover:text-site-text"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-site-primary/0 transition group-hover:bg-site-accent" />
                           {item.label}
@@ -146,7 +146,7 @@ export function SiteHeader() {
           </a>
           <Link
             href="/#contact"
-            className="btn-shine hidden rounded-full bg-site-primary px-5 py-2.5 text-sm font-semibold transition hover:bg-site-primary-hover xl:block"
+            className="btn-shine hidden rounded-full bg-site-primary px-5 py-2.5 text-white text-sm font-semibold transition hover:bg-site-primary-hover xl:block"
           >
             Let&apos;s Connect
           </Link>
@@ -173,7 +173,7 @@ export function SiteHeader() {
                 key={item.label}
                 href={item.href}
                 onClick={closeAll}
-                className="text-sm text-site-muted hover:text-white"
+                className="text-sm text-site-muted hover:text-site-text"
               >
                 {item.label}
               </Link>
@@ -194,7 +194,7 @@ export function SiteHeader() {
                       key={item.slug}
                       href={item.href}
                       onClick={closeAll}
-                      className="text-sm text-site-muted hover:text-white"
+                      className="text-sm text-site-muted hover:text-site-text"
                     >
                       {item.label}
                     </Link>
@@ -216,7 +216,7 @@ export function SiteHeader() {
             <Link
               href="/#contact"
               onClick={closeAll}
-              className="block rounded-full bg-site-primary px-5 py-3 text-center text-sm font-semibold"
+              className="block rounded-full bg-site-primary px-5 py-3 text-white text-center text-sm font-semibold"
             >
               Let&apos;s Connect
             </Link>

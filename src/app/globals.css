@@ -7,47 +7,47 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #1e1b2e;
+  --foreground: #0a0a0a;
 
   --card: #ffffff;
-  --card-foreground: #1e1b2e;
+  --card-foreground: #0a0a0a;
 
   --popover: #ffffff;
-  --popover-foreground: #1e1b2e;
+  --popover-foreground: #0a0a0a;
 
-  --primary: #6c3bff;
+  --primary: #111111;
   --primary-foreground: #ffffff;
 
-  --secondary: #f0ebff;
-  --secondary-foreground: #6c3bff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #111111;
 
-  --muted: #f7f5ff;
-  --muted-foreground: #6b6680;
+  --muted: #f6f6f6;
+  --muted-foreground: #5a5a5a;
 
-  --accent: #a78bfa;
-  --accent-foreground: #1e1b2e;
+  --accent: #6d28d9;
+  --accent-foreground: #0a0a0a;
 
   --destructive: #ef4444;
 
-  --border: #e9e3f5;
-  --input: #e9e3f5;
-  --ring: #6c3bff;
+  --border: #e6e6e6;
+  --input: #e6e6e6;
+  --ring: #111111;
 
   --radius: 0.75rem;
 
-  /* ===== Site palette (used by page.tsx) ===== */
-  --site-bg: #080b1a;
-  --site-surface: #11172b;
-  --site-surface-2: #171d36;
-  --site-border: rgba(255, 255, 255, 0.1);
-  --site-text: #ffffff;
-  --site-muted: #a7aec2;
-  --site-primary: #6c3bff;
-  --site-primary-hover: #805bff;
-  --site-accent: #a78bfa;
-  --site-accent-soft: #c4b5fd;
+  /* ===== Site palette (black & white theme, used by page.tsx) ===== */
+  --site-bg: #ffffff;
+  --site-surface: #ffffff;
+  --site-surface-2: #f4f4f4;
+  --site-border: rgba(0, 0, 0, 0.1);
+  --site-text: #0a0a0a;
+  --site-muted: #5a5a5a;
+  --site-primary: #111111;
+  --site-primary-hover: #333333;
+  --site-accent: #6d28d9;
+  --site-accent-soft: #7c3aed;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -72,6 +72,7 @@
   --radius-lg: var(--radius);
 
   --color-site-bg: var(--site-bg);
+  --color-site-text: var(--site-text);
   --color-site-surface: var(--site-surface);
   --color-site-surface-2: var(--site-surface-2);
   --color-site-border: var(--site-border);
@@ -90,12 +91,9 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Site backdrop: deep navy base with soft purple and blue glows, fixed behind the content */
+/* Site backdrop: pure white base. The animated dotted-wave layer sits on top of it (see DottedWaveBackground). */
 body {
-  background-color: #061427;
-  background-image: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(14, 116, 144, 0.35), transparent 70%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-color: #ffffff;
   color: var(--site-text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
@@ -196,7 +194,7 @@ article[id] {
 }
 
 .text-gradient-animate {
-  background: linear-gradient(90deg, #a78bfa, #6c3bff, #c4b5fd, #a78bfa);
+  background: linear-gradient(90deg, #0a0a0a, #6b6b6b, #1f1f1f, #0a0a0a);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -206,8 +204,8 @@ article[id] {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
@@ -243,6 +241,37 @@ article[id] {
   animation-play-state: paused;
 }
 
+/* Dotted-wave backdrop: the wave field drifts very slowly; two layers at different speeds add depth */
+@keyframes wave-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, 12px, 0);
+  }
+}
+
+@keyframes wave-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0);
+  }
+}
+
+.wave-drift {
+  animation: wave-drift 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wave-drift-alt {
+  animation: wave-drift-alt 30s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Scroll-reveal: JS adds .is-visible when the element enters the viewport */
 .reveal {
   opacity: 0;
@@ -271,5 +300,10 @@ article[id] {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .wave-drift,
+  .wave-drift-alt {
+    animation: none;
   }
 }

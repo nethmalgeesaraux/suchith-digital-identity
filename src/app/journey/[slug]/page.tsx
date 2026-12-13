@@ -7,9 +7,9 @@ import { Reveal } from "../../../components/site/reveal";
 import { getChapter, journeyChapters, journeyHref } from "../../../lib/site-data";
 
 const gradients = [
-  "from-[#6C3BFF] to-[#11172B]",
-  "from-[#A78BFA]/70 to-[#171D36]",
-  "from-[#25204B] to-[#080B1A]",
+  "from-[#111111] to-[#3a3a3a]",
+  "from-[#4a4a4a] to-[#161616]",
+  "from-[#2a2a2a] to-[#0a0a0a]",
 ];
 
 type Params = { slug: string };
@@ -48,27 +48,27 @@ export default async function JourneyChapterPage({
   const next = journeyChapters[(index + 1) % total];
 
   return (
-    <main className="flex min-h-screen flex-col bg-transparent text-white">
+    <main className="flex min-h-screen flex-col bg-transparent text-site-text">
       <SiteHeader />
 
       {/* Chapter hero */}
       <section className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="blob -left-24 -top-24 -z-10 h-[24rem] w-[24rem] bg-site-primary/30" />
+        <div aria-hidden="true" className="blob -left-24 -top-24 -z-10 h-[24rem] w-[24rem] bg-site-accent/15" />
 
         <div className="mx-auto max-w-7xl px-6 pb-20 pt-12 md:pt-20">
           <Reveal>
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-site-muted">
-              <Link href="/" className="transition hover:text-white">Home</Link>
+              <Link href="/" className="transition hover:text-site-text">Home</Link>
               <span>/</span>
-              <Link href="/#journey" className="transition hover:text-white">My Journey</Link>
+              <Link href="/#journey" className="transition hover:text-site-text">My Journey</Link>
               <span>/</span>
               <span className="text-site-accent">{chapter.label}</span>
             </nav>
           </Reveal>
 
           <Reveal delay={120}>
-            <p className="mt-10 text-7xl font-bold text-white/10 md:text-9xl">{number}</p>
+            <p className="mt-10 text-7xl font-bold text-site-text/10 md:text-9xl">{number}</p>
           </Reveal>
 
           <Reveal delay={200}>
@@ -112,7 +112,7 @@ export default async function JourneyChapterPage({
             <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]} transition duration-700 group-hover:scale-105`}>
               <span className="font-serif text-8xl italic text-white/20">{number}</span>
             </div>
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-6 pt-16">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-6 pt-16 text-white">
               <p className="font-serif italic text-xl">{chapter.label}</p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default async function JourneyChapterPage({
         </div>
 
         <div className="mt-10 text-center">
-          <Link href="/#journey" className="text-sm font-semibold text-site-accent transition hover:text-white">
+          <Link href="/#journey" className="text-sm font-semibold text-site-accent transition hover:text-site-text">
             ← Back to all chapters
           </Link>
         </div>
