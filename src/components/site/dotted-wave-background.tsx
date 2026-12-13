@@ -14,7 +14,7 @@ const VIEW_W = COLS * STEP; // 1584
 const VIEW_H = ROWS * STEP; // 990
 
 /* Darkest first. Higher wave crests get darker, larger dots, which gives a 3D feel. */
-const SHADES = ["#0a0a0a", "#2b2b2b", "#5c5c5c", "#8c8c8c"];
+const SHADES = ["#c4b5fd", "#8b5cf6", "#4a4a57", "#30303a"];
 
 /** Smooth height field in 0..1 built from two overlapping sine ridges. */
 function waveHeight(u: number, v: number): number {
@@ -59,7 +59,7 @@ export function DottedWaveBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-60"
       style={{
         maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 32%, #000 62%)",
         WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 32%, #000 62%)",

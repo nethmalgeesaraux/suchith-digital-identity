@@ -302,7 +302,7 @@ export function ContactSection() {
               href={l.href}
               className="group flex h-full flex-col justify-between rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-accent hover:bg-site-primary/10"
             >
-              <p className="text-xs uppercase tracking-wider text-site-muted">{l.label}</p>
+              <p className="text-xs uppercase tracking-wider text-site-subtle">{l.label}</p>
               <p className="mt-6 break-all text-lg font-medium">{l.value}</p>
               <ArrowRight className="mt-8 h-5 w-5 text-site-accent transition group-hover:translate-x-1" aria-hidden="true" />
             </a>

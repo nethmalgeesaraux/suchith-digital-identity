@@ -6,48 +6,51 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #080808;
+  --foreground: #ffffff;
 
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card: #17171d;
+  --card-foreground: #ffffff;
 
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
+  --popover: #17171d;
+  --popover-foreground: #ffffff;
 
-  --primary: #111111;
+  --primary: #8b5cf6;
   --primary-foreground: #ffffff;
 
-  --secondary: #f2f2f2;
-  --secondary-foreground: #111111;
+  --secondary: #20202a;
+  --secondary-foreground: #ffffff;
 
-  --muted: #f6f6f6;
-  --muted-foreground: #5a5a5a;
+  --muted: #101014;
+  --muted-foreground: #a1a1aa;
 
-  --accent: #6d28d9;
-  --accent-foreground: #0a0a0a;
+  --accent: #c4b5fd;
+  --accent-foreground: #080808;
 
   --destructive: #ef4444;
 
-  --border: #e6e6e6;
-  --input: #e6e6e6;
-  --ring: #111111;
+  --border: #30303a;
+  --input: #30303a;
+  --ring: #8b5cf6;
 
   --radius: 0.75rem;
 
-  /* ===== Site palette (black & white theme, used by page.tsx) ===== */
-  --site-bg: #ffffff;
-  --site-surface: #ffffff;
-  --site-surface-2: #f4f4f4;
-  --site-border: rgba(0, 0, 0, 0.1);
-  --site-text: #0a0a0a;
-  --site-muted: #5a5a5a;
-  --site-primary: #111111;
-  --site-primary-hover: #333333;
-  --site-accent: #6d28d9;
-  --site-accent-soft: #7c3aed;
+  /* ===== Site palette: dark theme (used by page.tsx and site components) ===== */
+  --site-bg: #080808;
+  --site-bg-2: #101014;
+  --site-surface: #17171d;
+  --site-surface-2: #20202a;
+  --site-border: #30303a;
+  --site-text: #ffffff;
+  --site-text-2: #d1d1d8;
+  --site-muted: #d1d1d8;
+  --site-subtle: #a1a1aa;
+  --site-primary: #8b5cf6;
+  --site-primary-hover: #7c3aed;
+  --site-accent: #c4b5fd;
+  --site-accent-soft: #c4b5fd;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -81,6 +84,9 @@
   --color-site-accent: var(--site-accent);
   --color-site-accent-soft: var(--site-accent-soft);
   --color-site-muted: var(--site-muted);
+  --color-site-subtle: var(--site-subtle);
+  --color-site-bg-2: var(--site-bg-2);
+  --color-site-text-2: var(--site-text-2);
 }
 
 * {
@@ -91,11 +97,20 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Site backdrop: pure white base. The animated dotted-wave layer sits on top of it (see DottedWaveBackground). */
+/* Site backdrop: near-black base. The animated dotted-wave layer sits on top of it (see DottedWaveBackground). */
 body {
-  background-color: #ffffff;
+  background-color: #080808;
   color: var(--site-text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
 }
 
 /* Sections jump below the sticky header when opened from a link */
@@ -194,7 +209,7 @@ article[id] {
 }
 
 .text-gradient-animate {
-  background: linear-gradient(90deg, #0a0a0a, #6b6b6b, #1f1f1f, #0a0a0a);
+  background: linear-gradient(90deg, #c4b5fd, #8b5cf6, #ffffff, #c4b5fd);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -204,8 +219,8 @@ article[id] {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);

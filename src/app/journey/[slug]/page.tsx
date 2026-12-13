@@ -144,14 +144,14 @@ export default async function JourneyChapterPage({
             href={journeyHref(prev.slug)}
             className="group rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1 hover:border-site-primary/60"
           >
-            <p className="text-xs uppercase tracking-wider text-site-muted">← Previous chapter</p>
+            <p className="text-xs uppercase tracking-wider text-site-subtle">← Previous chapter</p>
             <p className="mt-2 text-xl font-semibold transition group-hover:text-site-accent">{prev.label}</p>
           </Link>
           <Link
             href={journeyHref(next.slug)}
             className="group rounded-2xl border border-site-border bg-site-surface p-7 text-right transition duration-500 hover:-translate-y-1 hover:border-site-primary/60"
           >
-            <p className="text-xs uppercase tracking-wider text-site-muted">Next chapter →</p>
+            <p className="text-xs uppercase tracking-wider text-site-subtle">Next chapter →</p>
             <p className="mt-2 text-xl font-semibold transition group-hover:text-site-accent">{next.label}</p>
           </Link>
         </div>

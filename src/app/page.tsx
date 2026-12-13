@@ -121,7 +121,7 @@ function HeroFanCard({
 
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 pt-12">
         {featured && (
-          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-site-accent-soft">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#c4b5fd]">
             Featured
           </p>
         )}
@@ -185,7 +185,7 @@ function Hero() {
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               href="#journey"
-              className="btn-shine rounded-full bg-site-primary px-7 text-white py-3.5 font-semibold shadow-lg shadow-site-primary/30 transition hover:-translate-y-0.5 hover:bg-site-primary-hover"
+              className="btn-shine rounded-full bg-site-primary px-7 text-white py-3.5 font-semibold shadow-lg shadow-site-primary/30 transition hover:-translate-y-0.5 hover:bg-site-primary-hover active:translate-y-0 active:scale-[0.98]"
             >
               Explore My Journey →
             </Link>

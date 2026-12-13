@@ -7,7 +7,7 @@ export function CvBanner() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl text-white bg-gradient-to-br from-[#0a0a0a] via-[#1f1f1f] to-[#4a4a4a] p-8 shadow-2xl shadow-black/20 md:p-12">
+        <div className="relative overflow-hidden rounded-3xl text-white bg-gradient-to-br from-site-surface via-site-surface-2 to-site-primary/50 p-8 shadow-2xl shadow-black/20 md:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:18px_18px]"
@@ -29,11 +29,11 @@ export function CvBanner() {
             <a
               href={cvHref}
               download
-              className="group flex shrink-0 items-center gap-3 rounded-2xl bg-white px-6 py-4 font-semibold text-[#0a0a0a] shadow-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-2xl"
+              className="group flex shrink-0 items-center gap-3 rounded-2xl bg-site-primary px-6 py-4 font-semibold text-white shadow-xl transition duration-300 hover:-translate-y-0.5 hover:bg-site-primary-hover hover:shadow-2xl focus-visible:outline-none active:scale-[0.98]"
             >
-              <Download className="h-5 w-5 text-site-primary transition group-hover:translate-y-0.5" aria-hidden="true" />
+              <Download className="h-5 w-5 text-white transition group-hover:translate-y-0.5" aria-hidden="true" />
               Download CV
-              <span className="text-xs font-normal text-[#5a5a5a]">PDF</span>
+              <span className="text-xs font-normal text-site-subtle">PDF</span>
             </a>
           </div>
         </div>
