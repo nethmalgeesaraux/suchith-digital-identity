@@ -6,11 +6,11 @@ import { SiteHeader } from "../components/site/site-header";
 import { SiteFooter } from "../components/site/site-footer";
 import { Reveal } from "../components/site/reveal";
 import { CvBanner } from "../components/site/cv-banner";
+import { ContactSection } from "../components/site/contact-section";
 import {
   AboutSection,
   AchievementsSection,
   ArticlesSection,
-  ContactSection,
   GallerySection,
 } from "../components/site/landing-sections";
 import { gallery, journeyChapters, journeyHref, keyAchievements } from "../lib/site-data";

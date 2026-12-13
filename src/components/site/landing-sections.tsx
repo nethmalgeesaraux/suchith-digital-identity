@@ -1,12 +1,10 @@
-import { Award, Briefcase, Cloud, Code2, Download, GraduationCap, HeartPulse, Brain, Medal, MessageCircle, Music, Sparkles, Sprout, Target, Trophy, ArrowRight } from "lucide-react";
+import { Award, Briefcase, Cloud, Code2, GraduationCap, HeartPulse, Brain, Medal, MessageCircle, Music, Sparkles, Sprout, Target, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Reveal } from "./reveal";
 import { SectionTitle } from "./section-title";
 import {
   articles,
   awards,
-  contactLinks,
-  cvHref,
   education,
   experience,
   gallery,
@@ -282,50 +280,3 @@ export function ArticlesSection() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  CONTACT                                                            */
-/* ------------------------------------------------------------------ */
-
-export function ContactSection() {
-  return (
-    <section id="contact" className="mx-auto w-full max-w-7xl scroll-mt-28 px-6 py-24">
-      <SectionTitle
-        eyebrow="Contact"
-        title="Let's build something together."
-        description="Collaborations, speaking, research or just a conversation. My inbox is open."
-      />
-
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {contactLinks.map((l, i) => (
-          <Reveal key={l.label} delay={i * 100} className="h-full">
-            <a
-              href={l.href}
-              className="group flex h-full flex-col justify-between rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-accent hover:bg-site-primary/10"
-            >
-              <p className="text-xs uppercase tracking-wider text-site-subtle">{l.label}</p>
-              <p className="mt-6 break-all text-lg font-medium">{l.value}</p>
-              <ArrowRight className="mt-8 h-5 w-5 text-site-accent transition group-hover:translate-x-1" aria-hidden="true" />
-            </a>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* <Reveal delay={200}>
-        <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-site-border bg-gradient-to-br from-site-surface to-site-bg p-8 md:flex-row md:items-center md:p-10">
-          <div>
-            <p className="text-lg font-semibold">Want the full picture?</p>
-            <p className="mt-2 text-site-muted">Download my CV for experience, education and projects in one page.</p>
-          </div>
-          <a
-            href={cvHref}
-            download
-            className="btn-shine flex shrink-0 items-center gap-2 rounded-full bg-site-primary px-6 py-3.5 font-semibold transition hover:bg-site-primary-hover"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Download CV
-          </a>
-        </div>
-      </Reveal> */}
-    </section>
-  );
-}

@@ -82,10 +82,27 @@ export const articles = [
   { tag: "Life", title: "Article title goes here", excerpt: "A short summary that makes the reader want to continue.", time: "4 min read", href: "#" },
 ];
 
-export const contactLinks = [
-  { label: "Email", value: "hello@example.com", href: "mailto:hello@example.com" },
-  { label: "LinkedIn", value: "linkedin.com/in/yourname", href: "#" },
-  { label: "GitHub", value: "github.com/yourname", href: "#" },
+/*
+ * CONTACT DETAILS — replace every placeholder below with your real details.
+ * Leave a social URL as "" to hide it from the contact section.
+ * Leave availability as "" to hide the availability badge.
+ */
+export const contact = {
+  email: "hello@example.com", // PLACEHOLDER: your real email
+  phone: "+94 00 000 0000", // PLACEHOLDER: your phone number (shown as text)
+  whatsapp: "94000000000", // PLACEHOLDER: WhatsApp number, digits only with country code
+  location: "Your City, Country", // PLACEHOLDER: your location
+  website: "https://example.com", // PLACEHOLDER: your portfolio URL
+  availability: "", // e.g. "Open to collaborations in 2027"
+};
+
+export const socialLinks = [
+  { label: "LinkedIn", href: "" },
+  { label: "GitHub", href: "" },
+  { label: "Facebook", href: "" },
+  { label: "Instagram", href: "" },
+  { label: "YouTube", href: "" },
+  { label: "X", href: "" },
 ];
 
 /* ------------------------------------------------------------------ */
