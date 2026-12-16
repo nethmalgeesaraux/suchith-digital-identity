@@ -38,6 +38,8 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 
 Copy `.env.example` to `.env.local`, fill in the values, and restart the server. Use HTTPS in production. The dashboard currently provides a read-only overview because this project has no database, content API, or media storage configured.
 
+When running `npm run dev` without admin credentials configured, the login page offers a clearly labeled local preview. It sets a development-only preview cookie so you can open the dashboard before connecting Supabase. This preview is not authentication, is rejected by production builds, and exposes no content editing or upload operations. Configure real server-side auth before deployment.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

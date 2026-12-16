@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound, LoaderCircle, Mail } from "lucide-react";
 
-export function AdminLoginForm() {
+export function AdminLoginForm({ previewMode }: { previewMode: boolean }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -47,8 +47,13 @@ export function AdminLoginForm() {
           {error}
         </p>
       )}
+      {previewMode && (
+        <p className="rounded-xl border border-amber-300/20 bg-amber-300/[0.06] px-4 py-3 text-sm leading-6 text-amber-100/85">
+          Local development preview: credentials are not checked in this mode. This access is disabled in production.
+        </p>
+      )}
       <div>
-        <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-white/80">Email address</label>
+        <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-white/80">{previewMode ? "Email address (optional in preview)" : "Email address"}</label>
         <div className="relative">
           <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" aria-hidden="true" />
           <input
@@ -56,7 +61,7 @@ export function AdminLoginForm() {
             name="email"
             type="email"
             autoComplete="username"
-            required
+            required={!previewMode}
             maxLength={254}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
@@ -66,7 +71,7 @@ export function AdminLoginForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="admin-password" className="mb-2 block text-sm font-medium text-white/80">Password</label>
+        <label htmlFor="admin-password" className="mb-2 block text-sm font-medium text-white/80">{previewMode ? "Password (optional in preview)" : "Password"}</label>
         <div className="relative">
           <KeyRound className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" aria-hidden="true" />
           <input
@@ -74,7 +79,7 @@ export function AdminLoginForm() {
             name="password"
             type="password"
             autoComplete="current-password"
-            required
+            required={!previewMode}
             maxLength={1024}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
@@ -89,7 +94,7 @@ export function AdminLoginForm() {
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-site-primary px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-site-primary/20 transition hover:bg-site-primary-hover disabled:cursor-wait disabled:opacity-65"
       >
         {busy && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {busy ? "Signing in…" : "Sign in securely"}
+        {busy ? "Opening dashboard…" : previewMode ? "Open dashboard preview" : "Sign in securely"}
       </button>
     </form>
   );

@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 const scryptAsync = promisify(scrypt);
 const SESSION_COOKIE = "sg_admin_session";
+const PREVIEW_COOKIE = "sg_admin_preview";
 const SESSION_TTL_SECONDS = 60 * 60 * 8;
 const PASSWORD_HASH_BYTES = 64;
 
@@ -95,8 +96,22 @@ export async function isAdminAuthenticated() {
   return verifyAdminSessionToken(cookieStore.get(SESSION_COOKIE)?.value);
 }
 
+export async function isAdminDashboardAllowed() {
+  if (await isAdminAuthenticated()) return true;
+  if (process.env.NODE_ENV !== "development" || adminAuthConfigured()) return false;
+  const cookieStore = await cookies();
+  return cookieStore.get(PREVIEW_COOKIE)?.value === "development-preview";
+}
+
 export async function setAdminSession() {
   const cookieStore = await cookies();
+  cookieStore.set(PREVIEW_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: 0,
+  });
   cookieStore.set(SESSION_COOKIE, createAdminSessionToken(), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -106,9 +121,30 @@ export async function setAdminSession() {
   });
 }
 
+export async function setAdminPreviewSession() {
+  if (process.env.NODE_ENV !== "development" || adminAuthConfigured()) {
+    throw new Error("Development preview access is disabled.");
+  }
+  const cookieStore = await cookies();
+  cookieStore.set(PREVIEW_COOKIE, "development-preview", {
+    httpOnly: true,
+    secure: false,
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: 60 * 60,
+  });
+}
+
 export async function clearAdminSession() {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: 0,
+  });
+  cookieStore.set(PREVIEW_COOKIE, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

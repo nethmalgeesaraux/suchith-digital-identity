@@ -1,6 +1,6 @@
 import { Activity, BookOpenText, Image, Layers3, ShieldCheck } from "lucide-react";
 import { articles, gallery, journeyChapters, keyAchievements } from "@/lib/site-data";
-import { adminAuthConfigured } from "@/lib/admin-auth";
+import { adminAuthConfigured, isAdminAuthenticated } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +11,9 @@ const overview = [
   { label: "Article entries", value: articles.length, icon: BookOpenText },
 ];
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
   const authReady = adminAuthConfigured();
+  const authenticated = await isAdminAuthenticated();
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -22,9 +23,9 @@ export default function AdminDashboardPage() {
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Dashboard overview</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-white/55">A read-only overview of the current public-site source data and admin access configuration.</p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.06] px-3.5 py-2 text-xs font-medium text-emerald-200">
+        <div className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium ${authenticated ? "border-emerald-300/20 bg-emerald-300/[0.06] text-emerald-200" : "border-amber-300/20 bg-amber-300/[0.06] text-amber-200"}`}>
           <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          Session verified
+          {authenticated ? "Session verified" : "Development preview"}
         </div>
       </div>
 

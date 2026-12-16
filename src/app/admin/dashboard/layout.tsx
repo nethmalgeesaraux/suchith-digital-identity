@@ -2,12 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ExternalLink, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { isAdminAuthenticated, isAdminDashboardAllowed } from "@/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardLayout({ children }: { children: ReactNode }) {
-  if (!(await isAdminAuthenticated())) redirect("/admin/login");
+  if (!(await isAdminDashboardAllowed())) redirect("/admin/login");
+  const authenticated = await isAdminAuthenticated();
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
@@ -31,12 +32,16 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
           </Link>
         </nav>
 
-        <div className="mt-8 hidden rounded-xl border border-emerald-300/15 bg-emerald-300/[0.05] p-4 lg:block">
-          <div className="flex items-center gap-2 text-sm font-medium text-emerald-200">
+        <div className={`mt-8 hidden rounded-xl border p-4 lg:block ${authenticated ? "border-emerald-300/15 bg-emerald-300/[0.05]" : "border-amber-300/15 bg-amber-300/[0.05]"}`}>
+          <div className={`flex items-center gap-2 text-sm font-medium ${authenticated ? "text-emerald-200" : "text-amber-200"}`}>
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            Authenticated
+            {authenticated ? "Authenticated" : "Development preview"}
           </div>
-          <p className="mt-2 text-xs leading-5 text-white/45">This page is protected by a signed, HTTP-only server session.</p>
+          <p className="mt-2 text-xs leading-5 text-white/45">
+            {authenticated
+              ? "This page is protected by a signed, HTTP-only server session."
+              : "Local preview only. Configure admin credentials before deploying."}
+          </p>
         </div>
 
         <form action="/api/admin/logout" method="post" className="mt-4 lg:absolute lg:bottom-6 lg:left-6 lg:right-6">

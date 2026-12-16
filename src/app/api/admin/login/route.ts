@@ -3,6 +3,7 @@ import {
   adminAuthConfigured,
   isSameOriginRequest,
   setAdminSession,
+  setAdminPreviewSession,
   verifyAdminCredentials,
 } from "@/lib/admin-auth";
 
@@ -50,6 +51,13 @@ export async function POST(request: Request) {
   }
 
   if (!adminAuthConfigured()) {
+    if (process.env.NODE_ENV === "development") {
+      await setAdminPreviewSession();
+      return NextResponse.json(
+        { ok: true, preview: true },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
     return NextResponse.json(
       { error: "Admin access has not been configured on this server." },
       { status: 503, headers: { "Cache-Control": "no-store" } }
