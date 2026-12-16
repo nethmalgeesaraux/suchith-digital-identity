@@ -33,7 +33,7 @@ export function AboutSection() {
         <Reveal>
           <div className="relative mx-auto w-full max-w-sm">
             <div className="absolute -inset-6 rounded-full bg-site-accent/15 blur-3xl" />
-            <div className="relative overflow-hidden rounded-3xl border border-site-border bg-site-surface p-4 shadow-2xl shadow-site-primary/10">
+            <div className="premium-card relative overflow-hidden rounded-3xl border border-site-border bg-site-surface p-4 shadow-2xl shadow-site-primary/10">
               <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-site-border bg-gradient-to-br from-[#2a2a2a] via-[#1a1a1a] to-[#0a0a0a]">
                 {profile.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -65,7 +65,7 @@ export function AboutSection() {
               const Icon = expertiseIcons[i % expertiseIcons.length];
               return (
                 <Reveal key={group.title} delay={i * 100}>
-                  <div className="h-full rounded-2xl border border-site-border bg-site-surface p-5">
+                  <div className="premium-card h-full rounded-2xl border border-site-border bg-site-surface p-5">
                     <div className="flex items-center gap-3">
                       <Icon className="h-4 w-4 text-site-accent" aria-hidden="true" />
                       <h3 className="text-sm font-semibold">{group.title}</h3>
@@ -109,7 +109,7 @@ export function AboutSection() {
           <div className="mt-10 grid gap-5">
             {education.map((e, i) => (
               <Reveal key={e.degree} delay={i * 120}>
-                <div className="flex gap-5 rounded-2xl border border-site-border bg-site-surface p-6">
+                <div className="premium-card flex gap-5 rounded-2xl border border-site-border bg-site-surface p-6">
                   <GraduationCap className="mt-1 h-6 w-6 shrink-0 text-site-accent" aria-hidden="true" />
                   <div>
                     <h3 className="font-semibold">{e.degree}</h3>
@@ -163,7 +163,7 @@ export function GallerySection() {
           const span = i === 0 ? "lg:row-span-2" : i === 5 ? "lg:col-span-2" : "";
           return (
             <Reveal key={`${item.title}-${i}`} delay={(i % 3) * 100} className={`h-full ${span}`}>
-              <figure className="group relative h-full overflow-hidden rounded-2xl border border-site-border bg-site-surface">
+              <figure className="premium-card group relative h-full overflow-hidden rounded-2xl border border-site-border bg-site-surface">
                 {item.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -211,7 +211,7 @@ export function AchievementsSection() {
           const Icon = achievementIcons[i % achievementIcons.length];
           return (
             <Reveal key={i} delay={i * 80} className="h-full">
-              <div className="group flex h-full gap-5 rounded-2xl border border-site-border bg-site-surface p-6 transition duration-500 hover:-translate-y-1 hover:border-site-primary/60">
+              <div className="premium-card group flex h-full gap-5 rounded-2xl border border-site-border bg-site-surface p-6">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-site-primary/15 text-site-accent transition group-hover:bg-site-primary group-hover:text-white">
                   <Icon className="h-6 w-6" aria-hidden="true" />
                 </span>
@@ -230,7 +230,7 @@ export function AchievementsSection() {
             const Icon = awardIcons[i % awardIcons.length];
             return (
               <Reveal key={a} delay={i * 100} className="h-full">
-                <div className="group flex h-full flex-col rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-primary/60">
+                <div className="premium-card group flex h-full flex-col rounded-2xl border border-site-border bg-site-surface p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-site-primary/15 text-site-accent transition group-hover:bg-site-primary group-hover:text-white">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
@@ -263,7 +263,7 @@ export function ArticlesSection() {
           <Reveal key={`${a.title}-${i}`} delay={i * 120} className="h-full">
             <Link
               href={a.href}
-              className="group flex h-full flex-col rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-primary/60"
+              className="premium-card group flex h-full flex-col rounded-2xl border border-site-border bg-site-surface p-7"
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="rounded-full bg-site-primary/10 px-3 py-1 font-semibold text-site-accent-soft">{a.tag}</span>

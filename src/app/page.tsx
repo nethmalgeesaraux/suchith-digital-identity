@@ -2,6 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Flower2,
+  GraduationCap,
+  Heart,
+  Landmark,
+  Lightbulb,
+  Microscope,
+  Presentation,
+  Radio,
+  Rocket,
+  Sparkles,
+  Telescope,
+  Users,
+} from "lucide-react";
 import { SiteHeader } from "../components/site/site-header";
 import { SiteFooter } from "../components/site/site-footer";
 import { Reveal } from "../components/site/reveal";
@@ -26,6 +44,23 @@ const heroCards = [
   { title: "University Life", src: "", tone: "from-[#4a4a4a] to-[#161616]" },
   { title: "As an AI Artist", src: "", tone: "from-[#6b6b6b] to-[#1f1f1f]" },
   { title: "Family Life", src: "", tone: "from-[#333333] to-[#000000]" },
+];
+
+const journeyIcons = [
+  GraduationCap,
+  Landmark,
+  Code2,
+  Presentation,
+  Rocket,
+  Microscope,
+  Lightbulb,
+  Radio,
+  Telescope,
+  BookOpen,
+  Sparkles,
+  Heart,
+  Users,
+  Flower2,
 ];
 
 /* ------------------------------------------------------------------ */
@@ -88,8 +123,9 @@ function HeroFanCard({
 }) {
   const distance = Math.abs(offset);
   const style = {
-    transform: `translateY(${distance * 28}px) rotate(${offset * 7}deg)${featured ? " scale(1.06)" : ""}`,
-    zIndex: 5 - distance,
+    transform: `translate(-50%, -50%) translateX(${offset * 205}px) translateY(${distance * 24}px) rotateY(${offset * -16}deg) rotateZ(${offset * 3.5}deg) scale(${featured ? 1.3 : distance === 1 ? 0.9 : 0.72})`,
+    zIndex: 10 - distance,
+    opacity: 1 - distance * 0.12,
   };
 
   return (
@@ -99,8 +135,8 @@ function HeroFanCard({
       aria-pressed={featured}
       aria-label={`Show ${title}`}
       style={style}
-      className={`group relative aspect-[3/4] w-[7.5rem] shrink-0 text-white overflow-hidden rounded-[1.75rem] border border-white/15 bg-site-surface shadow-2xl shadow-black/60 transition duration-700 sm:w-40 md:w-52 lg:w-60 ${
-        featured ? "ring-1 ring-site-accent/40" : ""
+      className={`hero-fan-card group relative aspect-[1.45] w-[17rem] shrink-0 overflow-hidden rounded-[1.25rem] border border-white/15 bg-[#101014] text-left text-white shadow-[0_28px_80px_-28px_rgba(0,0,0,0.9)] transition duration-700 sm:w-[24rem] lg:w-[30rem] ${
+        featured ? "ring-1 ring-site-accent/50" : ""
       }`}
     >
       {src ? (
@@ -113,10 +149,37 @@ function HeroFanCard({
         />
       ) : (
         <div
-          className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${tone} transition duration-700 group-hover:scale-110`}
+          className={`relative flex h-full w-full items-center justify-center bg-gradient-to-br ${tone} transition duration-700 group-hover:scale-[1.03]`}
         >
+          <div aria-hidden="true" className="absolute inset-0 p-4 text-left sm:p-6">
+            <div className="flex items-center justify-between border-b border-white/15 pb-2 text-[7px] uppercase tracking-[0.2em] text-white/55">
+              <span>Suchith Gunarathna</span><span>Portfolio preview</span>
+            </div>
+            <div className="mt-4 grid grid-cols-[1fr_0.7fr] gap-3">
+              <div className="space-y-2 pt-2">
+                <div className="h-1.5 w-2/3 rounded bg-white/75" />
+                <div className="h-1 w-full rounded bg-white/20" />
+                <div className="h-1 w-4/5 rounded bg-white/15" />
+                <div className="mt-3 h-5 w-16 rounded-full border border-site-accent/50 bg-site-primary/20" />
+              </div>
+              <div className="aspect-[0.85] rounded-lg border border-white/15 bg-white/[0.06] p-2">
+                <div className="h-full rounded bg-gradient-to-br from-site-primary/30 to-white/[0.04]" />
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              <div className="h-7 rounded border border-white/10 bg-white/[0.04]" />
+              <div className="h-7 rounded border border-white/10 bg-white/[0.04]" />
+              <div className="h-7 rounded border border-white/10 bg-white/[0.04]" />
+            </div>
+          </div>
           <span className="text-5xl font-bold text-white/15">{featured ? "★" : "✦"}</span>
         </div>
+      )}
+
+      {!src && (
+        <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[8px] uppercase tracking-[0.16em] text-white/65">
+          Replace with project image
+        </span>
       )}
 
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 pt-12">
@@ -138,10 +201,11 @@ function Hero() {
   const centre = Math.floor(total / 2);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
 
   // Advance every 10s. `active` is a dependency, so a manual pick restarts the 10s timer.
   useEffect(() => {
-    if (paused) return;
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setActive((a) => (a + 1) % total), 10000);
     return () => clearInterval(id);
   }, [paused, total, active]);
@@ -200,30 +264,74 @@ function Hero() {
 
         {/* Fanned image collection */}
         <div
-          className="mt-20 flex items-center justify-center md:mt-24"
+          className="hero-fan-controls-wrap mt-16 md:mt-20"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+          }}
         >
-          {heroCards.map((card, i) => {
-            const offset = wrap(i);
-            const hideOnMobile = Math.abs(offset) === 2 ? "hidden sm:block" : "";
-            return (
-              <Reveal
+          <div
+            className="hero-fan-viewport"
+            onPointerMove={(event) => {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            setPointer({
+              x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 2,
+              y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 2,
+            });
+            }}
+            onPointerLeave={() => setPointer({ x: 0, y: 0 })}
+          >
+            <div
+              className="hero-fan-track"
+              style={{ transform: `rotateX(${pointer.y * -1.2}deg) rotateY(${pointer.x * 1.6}deg)` }}
+            >
+              {heroCards.map((card, i) => {
+                const offset = wrap(i);
+                return (
+                  <HeroFanCard
+                    key={card.title}
+                    title={card.title}
+                    src={card.src}
+                    tone={card.tone}
+                    offset={offset}
+                    featured={offset === 0}
+                    onSelect={() => setActive(i)}
+                  />
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              aria-label="Show previous featured card"
+              onClick={() => setActive((current) => (current - 1 + total) % total)}
+              className="hero-fan-arrow hero-fan-arrow-left"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Show next featured card"
+              onClick={() => setActive((current) => (current + 1) % total)}
+              className="hero-fan-arrow hero-fan-arrow-right"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="mt-3 flex justify-center gap-2" role="group" aria-label="Choose featured card">
+            {heroCards.map((card, i) => (
+              <button
                 key={card.title}
-                delay={150 + Math.abs(i - centre) * 120}
-                className={`${i === 0 ? "" : "-ml-6 md:-ml-10"} ${hideOnMobile}`}
-              >
-                <HeroFanCard
-                  title={card.title}
-                  src={card.src}
-                  tone={card.tone}
-                  offset={offset}
-                  featured={offset === 0}
-                  onSelect={() => setActive(i)}
-                />
-              </Reveal>
-            );
-          })}
+                type="button"
+                aria-label={`Show ${card.title}`}
+                aria-current={wrap(i) === 0 ? "true" : undefined}
+                onClick={() => setActive(i)}
+                className={`hero-fan-dot ${wrap(i) === 0 ? "hero-fan-dot-active" : ""}`}
+              />
+            ))}
+          </div>
         </div>
 
         <Reveal delay={500}>
@@ -293,7 +401,7 @@ function Journey() {
           <Reveal key={item.slug} delay={(i % 3) * 100} className="h-full">
             <Link
               href={journeyHref(item.slug)}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1.5 hover:border-site-primary/60 hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]"
+              className="premium-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-site-border bg-site-surface p-7"
             >
               <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-site-primary to-site-accent transition-transform duration-500 group-hover:scale-x-100" />
 
@@ -301,7 +409,11 @@ function Journey() {
                 <span className="text-4xl font-bold text-site-text/10 transition group-hover:text-site-primary/40">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="rounded-full border border-site-border px-3 py-1 text-[11px] uppercase tracking-wider text-site-accent-soft">
+                <span className="flex items-center gap-2 rounded-full border border-site-border px-3 py-1 text-[11px] uppercase tracking-wider text-site-accent-soft">
+                  {(() => {
+                    const Icon = journeyIcons[i % journeyIcons.length];
+                    return <Icon className="h-3.5 w-3.5" aria-hidden="true" />;
+                  })()}
                   {item.group}
                 </span>
               </div>

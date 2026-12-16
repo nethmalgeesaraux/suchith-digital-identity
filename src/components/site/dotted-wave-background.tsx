@@ -59,7 +59,7 @@ export function DottedWaveBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-60"
+      className="site-animated-background pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-25"
       style={{
         maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 32%, #000 62%)",
         WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 32%, #000 62%)",

@@ -62,7 +62,7 @@ function InfoCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${CARD} group relative flex gap-4 overflow-hidden p-5 transition duration-500 hover:-translate-y-1 hover:border-site-primary/60 hover:shadow-[0_18px_50px_-18px_rgba(139,92,246,0.55)]`}>
+    <div className={`${CARD} premium-card group relative flex gap-4 overflow-hidden p-5`}>
       <div className={`${ICON_TILE} transition duration-500 group-hover:scale-110 group-hover:rotate-3`}>
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
@@ -156,7 +156,7 @@ const SOCIAL_ICONS: Record<string, LucideIcon> = {
 
 function SocialLinks() {
   return (
-    <div className={`${CARD} p-6`}>
+    <div className={`${CARD} premium-card p-6`}>
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-semibold text-white">Find me online</p>
         {contact.availability && (
@@ -285,7 +285,7 @@ function ContactForm() {
   const busy = status === "submitting";
 
   return (
-    <form onSubmit={onSubmit} noValidate className={`${CARD} space-y-6 p-6 md:p-8`}>
+    <form onSubmit={onSubmit} noValidate className={`${CARD} premium-card space-y-6 p-6 md:p-8`}>
       <div>
         <h3 className="text-2xl font-bold text-white">Send a message</h3>
         <p className="mt-2 text-sm text-site-muted">Fields marked with a purple icon are required.</p>

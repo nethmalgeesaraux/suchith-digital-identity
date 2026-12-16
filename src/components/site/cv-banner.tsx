@@ -7,7 +7,7 @@ export function CvBanner() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl text-white bg-gradient-to-br from-site-surface via-site-surface-2 to-site-primary/50 p-8 shadow-2xl shadow-black/20 md:p-12">
+        <div className="premium-card relative overflow-hidden rounded-3xl text-white bg-gradient-to-br from-site-surface via-site-surface-2 to-site-primary/50 p-8 shadow-2xl shadow-black/20 md:p-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:18px_18px]"

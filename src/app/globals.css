@@ -9,7 +9,7 @@
   --background: #080808;
   --foreground: #ffffff;
 
-  --card: #17171d;
+  --card: #191922;
   --card-foreground: #ffffff;
 
   --popover: #17171d;
@@ -38,8 +38,8 @@
   /* ===== Site palette: dark theme (used by page.tsx and site components) ===== */
   --site-bg: #080808;
   --site-bg-2: #101014;
-  --site-surface: #17171d;
-  --site-surface-2: #20202a;
+  --site-surface: #191922;
+  --site-surface-2: #242430;
   --site-border: #30303a;
   --site-text: #ffffff;
   --site-text-2: #d1d1d8;
@@ -99,9 +99,48 @@ html {
 
 /* Site backdrop: near-black base. The animated dotted-wave layer sits on top of it (see DottedWaveBackground). */
 body {
+  position: relative;
+  isolation: isolate;
   background-color: #080808;
   color: var(--site-text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.site-content-layer {
+  position: relative;
+  z-index: 10;
+}
+
+.site-animated-background {
+  isolation: isolate;
+}
+
+.site-animated-background::before {
+  position: absolute;
+  z-index: -1;
+  inset: -20%;
+  content: "";
+  background:
+    radial-gradient(ellipse at 23% 30%, rgba(139, 92, 246, 0.55), transparent 27%),
+    radial-gradient(ellipse at 76% 68%, rgba(196, 181, 253, 0.26), transparent 30%),
+    radial-gradient(ellipse at 62% 12%, rgba(255, 255, 255, 0.13), transparent 22%);
+  filter: blur(75px);
+  animation: ambient-drift 28s ease-in-out infinite alternate;
+}
+
+.site-animated-background svg {
+  position: relative;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 2%, 0) scale(1.08);
+  }
 }
 
 /* Visible keyboard focus on every interactive element */
@@ -256,6 +295,159 @@ article[id] {
   animation-play-state: paused;
 }
 
+.premium-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 450ms ease,
+    border-color 450ms ease;
+}
+
+.premium-card:hover,
+.premium-card:focus-visible {
+  transform: perspective(1100px) translateY(-5px) rotateX(1deg);
+  border-color: rgba(196, 181, 253, 0.52);
+  box-shadow: 0 24px 54px -30px rgba(139, 92, 246, 0.58);
+}
+
+/* Interactive project fan in the landing hero */
+@keyframes hero-fan-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+.hero-fan-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 76rem;
+  height: 26rem;
+  margin-inline: auto;
+  perspective: 1400px;
+  touch-action: pan-x;
+}
+
+.hero-fan-arrow {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  border-radius: 9999px;
+  background: rgba(20, 20, 26, 0.88);
+  color: white;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  transform: translateY(-50%);
+  transition: background-color 200ms ease, border-color 200ms ease, scale 200ms ease;
+}
+
+.hero-fan-arrow:hover {
+  border-color: rgba(196, 181, 253, 0.75);
+  background: rgba(139, 92, 246, 0.35);
+  scale: 1.06;
+}
+
+.hero-fan-arrow-left {
+  left: 0.5rem;
+}
+
+.hero-fan-arrow-right {
+  right: 0.5rem;
+}
+
+.hero-fan-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 250ms ease, background-color 250ms ease;
+}
+
+.hero-fan-dot:hover {
+  background: rgba(196, 181, 253, 0.75);
+}
+
+.hero-fan-dot-active {
+  width: 1.5rem;
+  background: var(--site-accent);
+}
+
+.hero-fan-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-fan-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  animation: hero-fan-float 7s ease-in-out infinite;
+  transition-property: transform, opacity, box-shadow, border-color, filter;
+}
+
+.hero-fan-card:hover,
+.hero-fan-card:focus-visible {
+  filter: brightness(1.12);
+  border-color: rgba(196, 181, 253, 0.7);
+  box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.95), 0 0 34px rgba(139, 92, 246, 0.18);
+  translate: 0 -6px;
+}
+
+@media (max-width: 639px) {
+  .hero-fan-viewport {
+    height: auto;
+    margin-inline: -1.5rem;
+    width: calc(100% + 3rem);
+    overflow-x: auto;
+    overflow-y: hidden;
+    perspective: none;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .hero-fan-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-fan-track {
+    display: flex;
+    width: max-content;
+    height: auto;
+    gap: 1rem;
+    padding: 1rem 1.5rem 2rem;
+    transform: none !important;
+  }
+
+  .hero-fan-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(78vw, 22rem);
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-fan-arrow-left {
+    left: 1rem;
+  }
+
+  .hero-fan-arrow-right {
+    right: 1rem;
+  }
+}
+
 /* Dotted-wave backdrop: the wave field drifts very slowly; two layers at different speeds add depth */
 @keyframes wave-drift {
   0%,
@@ -319,6 +511,10 @@ article[id] {
 
   .wave-drift,
   .wave-drift-alt {
+    animation: none;
+  }
+
+  .site-animated-background::before {
     animation: none;
   }
 }

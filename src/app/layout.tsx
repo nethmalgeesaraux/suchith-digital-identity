@@ -35,7 +35,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <DottedWaveBackground />
         <CursorTrail />
-        {children}
+        <div className="site-content-layer">{children}</div>
       </body>
     </html>
   );

@@ -153,7 +153,7 @@ export function CursorTrail() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-40 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[5] h-full w-full"
     />
   );
 }

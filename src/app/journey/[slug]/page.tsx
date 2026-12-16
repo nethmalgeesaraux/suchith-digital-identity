@@ -108,7 +108,7 @@ export default async function JourneyChapterPage({
         </Reveal>
 
         <Reveal delay={150}>
-          <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-site-border bg-site-surface shadow-2xl shadow-black/50">
+          <div className="premium-card group relative aspect-[4/5] overflow-hidden rounded-3xl border border-site-border bg-site-surface shadow-2xl shadow-black/50">
             <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradients[index % gradients.length]} transition duration-700 group-hover:scale-105`}>
               <span className="font-serif text-8xl italic text-white/20">{number}</span>
             </div>
@@ -129,7 +129,7 @@ export default async function JourneyChapterPage({
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {[1, 2, 3].map((n, i) => (
             <Reveal key={n} delay={i * 120}>
-              <div className={`group flex aspect-[4/3] items-end overflow-hidden rounded-2xl border border-site-border bg-gradient-to-br ${gradients[i]} p-5`}>
+              <div className={`premium-card group flex aspect-[4/3] items-end overflow-hidden rounded-2xl border border-site-border bg-gradient-to-br ${gradients[i]} p-5`}>
                 <span className="text-sm font-semibold text-white/80">Moment {String(n).padStart(2, "0")}</span>
               </div>
             </Reveal>
@@ -142,14 +142,14 @@ export default async function JourneyChapterPage({
         <div className="grid gap-5 md:grid-cols-2">
           <Link
             href={journeyHref(prev.slug)}
-            className="group rounded-2xl border border-site-border bg-site-surface p-7 transition duration-500 hover:-translate-y-1 hover:border-site-primary/60"
+            className="premium-card group rounded-2xl border border-site-border bg-site-surface p-7"
           >
             <p className="text-xs uppercase tracking-wider text-site-subtle">← Previous chapter</p>
             <p className="mt-2 text-xl font-semibold transition group-hover:text-site-accent">{prev.label}</p>
           </Link>
           <Link
             href={journeyHref(next.slug)}
-            className="group rounded-2xl border border-site-border bg-site-surface p-7 text-right transition duration-500 hover:-translate-y-1 hover:border-site-primary/60"
+            className="premium-card group rounded-2xl border border-site-border bg-site-surface p-7 text-right"
           >
             <p className="text-xs uppercase tracking-wider text-site-subtle">Next chapter →</p>
             <p className="mt-2 text-xl font-semibold transition group-hover:text-site-accent">{next.label}</p>
